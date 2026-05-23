@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questão 04 – Links HTML</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a0533, #2d0b5e, #3d0f7a);
+      min-height: 100vh;
+      padding: 50px 20px;
+      color: #e0d0ff;
+    }
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      color: #c77dff;
+      margin-bottom: 40px;
+    }
+    h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #9d4edd;
+      margin-bottom: 14px;
+    }
+    .container { max-width: 760px; margin: 0 auto; }
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(199,125,255,0.2);
+      border-radius: 14px;
+      padding: 28px 34px;
+      margin-bottom: 22px;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); }
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #c77dff;
+      text-decoration: none;
+      font-size: 1rem;
+      padding: 10px 20px;
+      border: 1px solid rgba(199,125,255,0.4);
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+      margin-top: 6px;
+    }
+    a:hover {
+      background: rgba(199,125,255,0.2);
+      color: #fff;
+    }
+    p { font-size: 0.93rem; color: #b39ddb; margin-bottom: 10px; }
+
+    /* Seções para âncora */
+    section {
+      margin-top: 40px;
+      background: rgba(255,255,255,0.04);
+      border-left: 4px solid #9d4edd;
+      padding: 20px 24px;
+      border-radius: 0 10px 10px 0;
+    }
+    section h3 { color: #c77dff; margin-bottom: 8px; }
+    section p { color: #cbbde2; }
+    .top-link { text-align: center; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Tipos de Links em HTML</h1>
+
+    <!-- Link externo -->
+    <div class="card">
+      <h2>🌍 Link Externo – Nova Aba</h2>
+      <p>Abre o Google em uma nova aba usando <code>target="_blank"</code> e <code>rel="noopener noreferrer"</code> para segurança.</p>
+      <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">
+        🔗 Abrir Google
+      </a>
+    </div>
+
+    <!-- Link interno -->
+    <div class="card">
+      <h2>📄 Link Interno – Outro Arquivo</h2>
+      <p>Navega para outro arquivo HTML dentro do mesmo projeto.</p>
+      <a href="index.html">🏠 Ir para index.html</a>
+      <a href="texto.html" style="margin-left:10px;">📝 Ir para texto.html</a>
+    </div>
+
+    <!-- Link âncora -->
+    <div class="card">
+      <h2>⚓ Link Âncora – Seção na Página</h2>
+      <p>Rola até uma seção específica dentro desta mesma página usando <code>#id</code>.</p>
+      <a href="#secao-sobre">📌 Ir para Sobre</a>
+      <a href="#secao-contato" style="margin-left:10px;">📌 Ir para Contato</a>
+    </div>
+
+    <!-- Mailto -->
+    <div class="card">
+      <h2>📧 Link Mailto – Abrir E-mail</h2>
+      <p>Abre o cliente de e-mail padrão do usuário com o destinatário preenchido.</p>
+      <a href="mailto:seuemail@email.com">✉️ Enviar E-mail</a>
+    </div>
+
+    <!-- Seções de âncora -->
+    <section id="secao-sobre">
+      <h3>📖 Sobre Mim</h3>
+      <p>Esta é a seção "Sobre", acessível por meio do link âncora acima. O atributo <code>id</code> é único por página e serve como destino do link.</p>
+    </section>
+
+    <section id="secao-contato">
+      <h3>📬 Contato</h3>
+      <p>Esta é a seção "Contato". Você pode voltar ao topo usando o link abaixo.</p>
+    </section>
+
+    <div class="top-link">
+      <a href="#top">⬆️ Voltar ao Topo</a>
+    </div>
+  </div>
+</body>
+</html>

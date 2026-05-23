@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questão 10 – Portal de Notícias</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --primary: #dc2626;
+      --primary-hover: #b91c1c;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--primary);
+      padding: 16px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-img {
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.5rem;
+      border-radius: 8px;
+    }
+    .logo-text h1 { font-size: 1.5rem; color: var(--text); letter-spacing: -0.5px; }
+    .logo-text span { font-size: 0.8rem; color: var(--primary); font-weight: 700; text-transform: uppercase; }
+
+    /* MENU */
+    nav {
+      background: var(--text);
+      padding: 0 5%;
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 14px 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--primary); }
+
+    /* LAYOUT MAIN */
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 30px;
+      padding: 30px 5%;
+      flex: 1;
+    }
+
+    /* MAIN CONTENT */
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      gap: 20px;
+      transition: box-shadow 0.2s;
+    }
+    .news-card:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+    .news-img {
+      width: 260px;
+      flex-shrink: 0;
+      background: #e2e8f0;
+    }
+    .news-img img { width: 100%; height: 100%; object-fit: cover; }
+    .news-content {
+      padding: 20px 20px 20px 0;
+    }
+    .news-tag {
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .news-content h2 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .news-content p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .news-meta {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    /* SIDEBAR */
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .widget {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .widget-title {
+      font-size: 1rem;
+      color: var(--text);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .trending-list { list-style: none; }
+    .trending-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .trending-list li:last-child { border-bottom: none; }
+    .trending-num {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #cbd5e1;
+    }
+    .trending-list p { font-size: 0.9rem; font-weight: 600; line-height: 1.4; }
+
+    /* FOOTER */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 30px 5%;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 860px) {
+      .container { grid-template-columns: 1fr; }
+      .news-card { flex-direction: column; }
+      .news-img { width: 100%; height: 200px; }
+      .news-content { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho com Logotipo -->
+  <header>
+    <div class="logo">
+      <div class="logo-img">TN</div>
+      <div class="logo-text">
+        <h1>TechNews</h1>
+        <span>O seu portal de tecnologia</span>
+      </div>
+    </div>
+    <div>
+      <input type="text" placeholder="Buscar notícias..." style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px;" />
+    </div>
+  </header>
+
+  <!-- Menu de Navegação -->
+  <nav>
+    <a href="#">Últimas</a>
+    <a href="#">Mercado</a>
+    <a href="#">Inovação</a>
+    <a href="#">Gadgets</a>
+    <a href="#">Desenvolvimento</a>
+  </nav>
+
+  <div class="container">
+    <!-- Artigos (Main) -->
+    <main>
+      <article class="news-card">
+        <div class="news-img">
+          <img src="https://picsum.photos/seed/news1/400/300" alt="Inteligência Artificial" />
+        </div>
+        <div class="news-content">
+          <span class="news-tag">Inovação</span>
+          <h2>Avanços na Inteligência Artificial: o que esperar para o próximo ano?</h2>
+          <p>
+            Especialistas debatem como as novas gerações de modelos de linguagem impactarão
+            o mercado de trabalho e o desenvolvimento de software nos próximos meses.
+          </p>
+          <div class="news-meta">Há 2 horas • Por Redação TechNews</div>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-img">
+          <img src="https://picsum.photos/seed/news2/400/300" alt="Lançamento de Smartphone" />
+        </div>
+        <div class="news-content">
+          <span class="news-tag">Gadgets</span>
+          <h2>Nova linha de smartphones promete baterias que duram até 3 dias</h2>
+          <p>
+            Com foco em eficiência energética, grandes fabricantes anunciam tecnologias de
+            bateria em estado sólido que podem revolucionar a autonomia dos dispositivos móveis.
+          </p>
+          <div class="news-meta">Há 4 horas • Por Carlos Mendes</div>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-img">
+          <img src="https://picsum.photos/seed/news3/400/300" alt="Programação Web" />
+        </div>
+        <div class="news-content">
+          <span class="news-tag">Desenvolvimento</span>
+          <h2>Adoção de HTML Semântico cresce e melhora acessibilidade global</h2>
+          <p>
+            Estudo recente aponta que 70% dos novos sites já utilizam práticas adequadas
+            de HTML semântico, facilitando o uso por leitores de tela e melhorando o SEO.
+          </p>
+          <div class="news-meta">Há 6 horas • Por Ana Silva</div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Barra Lateral (Aside) -->
+    <aside>
+      <div class="widget">
+        <h3 class="widget-title">Em Alta</h3>
+        <ul class="trending-list">
+          <li>
+            <span class="trending-num">1</span>
+            <p>Vazamento revela design do novo console de videogame.</p>
+          </li>
+          <li>
+            <span class="trending-num">2</span>
+            <p>Mercado de criptomoedas volta a aquecer após nova regulamentação.</p>
+          </li>
+          <li>
+            <span class="trending-num">3</span>
+            <p>Startup brasileira recebe aporte de R$ 50 milhões.</p>
+          </li>
+          <li>
+            <span class="trending-num">4</span>
+            <p>5 linguagens de programação mais promissoras para 2027.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="widget">
+        <h3 class="widget-title">Newsletter</h3>
+        <p style="font-size:0.9rem; color:#64748b; margin-bottom:12px;">Receba as principais notícias de tecnologia no seu e-mail todos os dias.</p>
+        <input type="email" placeholder="Seu melhor e-mail" style="width:100%; padding:10px; margin-bottom:10px; border:1px solid #cbd5e1; border-radius:6px;" />
+        <button style="width:100%; padding:10px; background:#dc2626; color:#fff; border:none; border-radius:6px; cursor:pointer; font-weight:bold;">Assinar</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Rodapé (Footer) -->
+  <footer>
+    <p>&copy; 2026 Portal TechNews - Disciplina de Desenvolvimento Web UFRA. Todos os direitos reservados.</p>
+    <p style="margin-top:8px; font-size:0.75rem;">Desenvolvido como parte da Lista de Exercícios de HTML.</p>
+  </footer>
+
+</body>
+</html>

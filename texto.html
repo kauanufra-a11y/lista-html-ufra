@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questão 02 – Formatação de Texto</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      min-height: 100vh;
+      padding: 50px 20px;
+      color: #e0e0e0;
+    }
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      color: #e94560;
+      margin-bottom: 40px;
+    }
+    .container {
+      max-width: 750px;
+      margin: 0 auto;
+    }
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 30px 36px;
+      margin-bottom: 20px;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .tag-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #e94560;
+      margin-bottom: 10px;
+      display: block;
+    }
+    p { font-size: 1.05rem; line-height: 1.9; }
+    strong { color: #f5c518; }
+    em { color: #80deea; }
+    u { text-decoration-color: #e94560; color: #ffb3c1; }
+    mark { background: #ffe066; color: #1a1a2e; padding: 0 4px; border-radius: 3px; }
+    small { color: #9e9e9e; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Formatação de Texto em HTML</h1>
+
+    <div class="card">
+      <span class="tag-label">&lt;strong&gt; — Negrito / Ênfase Forte</span>
+      <p>O elemento <strong>&lt;strong&gt;</strong> indica que o texto tem <strong>grande importância</strong>, seriedade ou urgência. Navegadores geralmente renderizam como <strong>negrito</strong>.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag-label">&lt;em&gt; — Ênfase / Itálico</span>
+      <p>O elemento <em>&lt;em&gt;</em> marca texto com <em>ênfase estressada</em>. Navegadores geralmente renderizam como <em>itálico</em>. Pode alterar o sentido da frase.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag-label">&lt;u&gt; — Sublinhado</span>
+      <p>O elemento <u>&lt;u&gt;</u> representa texto com <u>sublinhado não-textual</u>, como anotações ou termos em outro idioma. Use com cuidado para não confundir com links.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag-label">&lt;mark&gt; — Marcação / Destaque</span>
+      <p>O elemento <mark>&lt;mark&gt;</mark> representa texto <mark>destacado ou marcado</mark> por relevância em determinado contexto. Muito útil em resultados de busca.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag-label">&lt;small&gt; — Texto Menor</span>
+      <p>O elemento <small>&lt;small&gt;</small> representa texto de <small>menor importância</small>, como avisos legais, direitos autorais ou informações complementares.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag-label">Combinando todas as tags</span>
+      <p>
+        Desenvolvimento web é uma área <strong>fundamental</strong> na era digital. Estudar HTML de forma <em>consistente e dedicada</em> é <u>essencial para o sucesso</u>.
+        Lembre-se: <mark>a prática leva à perfeição!</mark>
+        <br /><small>Disciplina de Desenvolvimento Web – UFRA, 2026.</small>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

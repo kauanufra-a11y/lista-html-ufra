@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currículo – Carlos Kauan Santos da Costa</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --accent: #00b4d8;
+      --accent2: #0077b6;
+      --bg: #03045e;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(0, 180, 216, 0.25);
+      --text: #caf0f8;
+      --muted: #90e0ef;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(160deg, #03045e, #023e8a, #0077b6);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: var(--text);
+    }
+
+    .cv-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    header.cv-header {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 44px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(10px);
+    }
+
+    .cv-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      flex-shrink: 0;
+    }
+
+    .cv-name h1 {
+      font-size: 2rem;
+      color: var(--accent);
+    }
+
+    .cv-name p {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 1rem;
+    }
+
+    /* SECTIONS */
+    .cv-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px 36px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s;
+    }
+
+    .cv-section:hover {
+      transform: translateY(-2px);
+    }
+
+    .cv-section h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cv-section p {
+      line-height: 1.8;
+      color: var(--text);
+      font-size: 0.97rem;
+    }
+
+    /* TIMELINE */
+    .timeline-item {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .tl-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .tl-content strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.97rem;
+    }
+
+    .tl-content span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .tl-content p {
+      color: #aadde8;
+      font-size: 0.9rem;
+    }
+
+    /* CONTATOS */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .contact-item {
+      background: rgba(0, 180, 216, 0.1);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 0.92rem;
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-item a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    /* FOOTER */
+    footer.cv-footer {
+      text-align: center;
+      padding: 22px;
+      color: #5390d9;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cv-wrapper">
+
+    <!-- Cabeçalho: Nome e Foto -->
+    <header class="cv-header">
+      <img class="cv-photo" src="https://picsum.photos/seed/cv-ufra/200" alt="Foto de perfil do estudante" />
+      <div class="cv-name">
+        <h1>Carlos Kauan Santos da Costa</h1>
+        <p>Estudante de Sistemas de Informação · UFRA</p>
+        <p style="margin-top:4px; font-size:0.88rem; color:#64b5f6;">Capitão Poço, Pará – Brasil</p>
+      </div>
+    </header>
+
+    <!-- Sobre você -->
+    <section class="cv-section">
+      <h2>👤 Sobre Mim</h2>
+      <p>
+        Sou estudante de Sistemas de Informação na Universidade Federal Rural da Amazônia (UFRA),
+        apaixonado por tecnologia, desenvolvimento web e soluções inovadoras. Tenho interesse em
+        criar experiências digitais que gerem impacto positivo na sociedade. Busco constantemente
+        aprimorar minhas habilidades técnicas e interpessoais para me tornar um profissional
+        completo e preparado para os desafios do mercado de TI.
+      </p>
+    </section>
+
+    <!-- Formação Acadêmica -->
+    <section class="cv-section">
+      <h2>🎓 Formação Acadêmica</h2>
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>Bacharelado em Sistemas de Informação</strong>
+          <span>UFRA – Universidade Federal Rural da Amazônia | 2024 – Presente</span>
+          <p>Curso voltado para desenvolvimento de sistemas, banco de dados, redes e engenharia de software.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>Ensino Médio Completo</strong>
+          <span>Escola Estadual XPTO | 2021 – 2023</span>
+          <p>Conclusão do ensino médio com ênfase em ciências exatas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiência -->
+    <section class="cv-section">
+      <h2>💼 Experiência</h2>
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>Estágio em Desenvolvimento Web</strong>
+          <span>Empresa ABC Tecnologia | Jan 2025 – Presente</span>
+          <p>Desenvolvimento de interfaces web responsivas usando HTML, CSS e JavaScript.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>Monitor de Laboratório de Informática</strong>
+          <span>UFRA | 2023</span>
+          <p>Auxílio a alunos no uso de ferramentas e resolução de dúvidas técnicas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contatos -->
+    <section class="cv-section">
+      <h2>📬 Contatos</h2>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span>E-mail</span>
+          <a href="mailto:seuemail@email.com">seuemail@email.com</a>
+        </div>
+        <div class="contact-item">
+          <span>LinkedIn</span>
+          <a href="https://linkedin.com" target="_blank">linkedin.com/in/seuperfil</a>
+        </div>
+        <div class="contact-item">
+          <span>GitHub</span>
+          <a href="https://github.com" target="_blank">github.com/seuusuario</a>
+        </div>
+        <div class="contact-item">
+          <span>Telefone</span>
+          <a href="tel:+559100000000">(91) 9 0000-0000</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="cv-footer">
+      <p>© 2026 · Seu Nome · UFRA – Disciplina de Desenvolvimento Web</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>

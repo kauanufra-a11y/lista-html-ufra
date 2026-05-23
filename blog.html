@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questão 09 – Blog Semântico</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f172a;
+      --surface: rgba(255,255,255,0.05);
+      --border: rgba(99,102,241,0.25);
+      --accent: #818cf8;
+      --accent2: #6366f1;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(90deg, #1e1b4b, #312e81, #1e1b4b);
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { font-size: 1.6rem; color: var(--accent); letter-spacing: 1px; }
+    header p { font-size: 0.85rem; color: var(--muted); }
+
+    /* NAV */
+    nav {
+      background: rgba(30,27,75,0.8);
+      padding: 14px 40px;
+      display: flex;
+      gap: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+    nav a:hover, nav a.active {
+      color: var(--accent);
+      background: rgba(99,102,241,0.15);
+    }
+
+    /* LAYOUT */
+    .page-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+
+    /* SECTION */
+    section {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ARTICLES */
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 30px;
+      transition: transform 0.2s;
+    }
+    article:hover { transform: translateY(-2px); }
+    article h2 { font-size: 1.25rem; color: var(--accent); margin-bottom: 8px; }
+    .article-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      gap: 14px;
+    }
+    article p { color: #cbd5e1; line-height: 1.75; font-size: 0.95rem; }
+    .tag {
+      display: inline-block;
+      background: rgba(99,102,241,0.2);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      margin-top: 12px;
+    }
+
+    /* ASIDE */
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .aside-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+    }
+    .aside-card h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .aside-card ul { list-style: none; }
+    .aside-card ul li {
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .aside-card ul li:last-child { border-bottom: none; }
+
+    /* FOOTER */
+    footer {
+      background: #0a0f1e;
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 720px) {
+      .page-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header semântico -->
+  <header>
+    <div>
+      <h1>💡 TechBlog UFRA</h1>
+      <p>Tecnologia, Código e Inovação</p>
+    </div>
+    <span style="color:#6366f1; font-size:0.85rem;">Desenvolvimento Web · 2026</span>
+  </header>
+
+  <!-- Nav semântico -->
+  <nav>
+    <a href="#" class="active">Início</a>
+    <a href="#">Tutoriais</a>
+    <a href="#">Projetos</a>
+    <a href="#">Sobre</a>
+    <a href="mailto:contato@techblog.ufra">Contato</a>
+  </nav>
+
+  <!-- Layout principal -->
+  <div class="page-layout">
+
+    <!-- Section com articles -->
+    <section>
+
+      <article>
+        <h2>Introdução ao HTML Semântico</h2>
+        <div class="article-meta">
+          <span>📅 22 de maio de 2026</span>
+          <span>✍️ Por João Silva</span>
+        </div>
+        <p>
+          HTML semântico torna as páginas mais acessíveis, rastreáveis por buscadores e fáceis
+          de manter. Elementos como &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;article&gt;,
+          &lt;section&gt;, &lt;aside&gt; e &lt;footer&gt; comunicam claramente a estrutura do documento.
+        </p>
+        <span class="tag">HTML</span>
+        <span class="tag">Semântica</span>
+      </article>
+
+      <article>
+        <h2>CSS Moderno: Flexbox e Grid</h2>
+        <div class="article-meta">
+          <span>📅 18 de maio de 2026</span>
+          <span>✍️ Por Maria Santos</span>
+        </div>
+        <p>
+          Flexbox e CSS Grid revolucionaram a forma como criamos layouts na web. Com poucas
+          linhas de código é possível criar designs responsivos e complexos sem depender de
+          frameworks externos. Aprenda a dominar essas ferramentas poderosas.
+        </p>
+        <span class="tag">CSS</span>
+        <span class="tag">Layout</span>
+      </article>
+
+      <article>
+        <h2>JavaScript ES2024: Novidades da Linguagem</h2>
+        <div class="article-meta">
+          <span>📅 10 de maio de 2026</span>
+          <span>✍️ Por Carlos Oliveira</span>
+        </div>
+        <p>
+          O ECMAScript 2024 trouxe novidades importantes para a linguagem JavaScript, incluindo
+          melhorias em expressões regulares, novos métodos de array e aprimoramentos na API de
+          Internacionalização. Confira o que há de novo e como aplicar em seus projetos.
+        </p>
+        <span class="tag">JavaScript</span>
+        <span class="tag">ES2024</span>
+      </article>
+
+    </section>
+
+    <!-- Aside -->
+    <aside>
+
+      <div class="aside-card">
+        <h3>📌 Categorias</h3>
+        <ul>
+          <li>🌐 Desenvolvimento Web</li>
+          <li>🎨 Design & UI/UX</li>
+          <li>⚙️ Back-end</li>
+          <li>📱 Mobile</li>
+          <li>🤖 IA & Machine Learning</li>
+        </ul>
+      </div>
+
+      <div class="aside-card">
+        <h3>🔥 Posts Populares</h3>
+        <ul>
+          <li>Como aprender HTML em 30 dias</li>
+          <li>Top 10 extensões VS Code</li>
+          <li>Git: guia completo para iniciantes</li>
+          <li>Criando APIs REST com Node.js</li>
+        </ul>
+      </div>
+
+      <div class="aside-card">
+        <h3>🏷️ Tags</h3>
+        <p style="font-size:0.88rem; color:#94a3b8; line-height:2;">
+          <span style="color:#818cf8;">HTML</span> ·
+          <span style="color:#818cf8;">CSS</span> ·
+          <span style="color:#818cf8;">JavaScript</span> ·
+          <span style="color:#818cf8;">React</span> ·
+          <span style="color:#818cf8;">Node.js</span> ·
+          <span style="color:#818cf8;">Git</span>
+        </p>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- Footer semântico -->
+  <footer>
+    <p>© 2026 TechBlog UFRA · Disciplina de Desenvolvimento Web · Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questão 05 – Imagens HTML</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a1628, #122040, #1a3050);
+      min-height: 100vh;
+      padding: 50px 20px;
+      color: #d0e8ff;
+    }
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      color: #4fc3f7;
+      margin-bottom: 40px;
+    }
+    h2 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #4fc3f7;
+      margin-bottom: 14px;
+    }
+    .grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(79,195,247,0.2);
+      border-radius: 14px;
+      padding: 26px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card p { font-size: 0.9rem; color: #90caf9; margin-bottom: 14px; }
+    img {
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+    }
+    figure {
+      margin-top: 10px;
+    }
+    figcaption {
+      font-size: 0.85rem;
+      color: #80deea;
+      margin-top: 10px;
+      font-style: italic;
+    }
+    a img { transition: opacity 0.2s, transform 0.2s; }
+    a img:hover { opacity: 0.85; transform: scale(1.03); }
+  </style>
+</head>
+<body>
+  <h1>Imagens em HTML</h1>
+  <div class="grid">
+
+    <!-- Imagem com alt -->
+    <div class="card">
+      <h2>📷 Imagem com Atributo Alt</h2>
+      <p>O atributo <code>alt</code> descreve a imagem para acessibilidade e SEO.</p>
+      <img
+        src="https://picsum.photos/seed/ufra1/400/220"
+        alt="Paisagem natural da Amazônia com floresta exuberante"
+      />
+    </div>
+
+    <!-- Imagem com largura 300px -->
+    <div class="card">
+      <h2>📐 Imagem com Largura de 300px</h2>
+      <p>Usando o atributo <code>width="300"</code> para definir a largura explicitamente.</p>
+      <img
+        src="https://picsum.photos/seed/ufra2/400/250"
+        alt="Imagem com largura definida em 300 pixels"
+        width="300"
+      />
+    </div>
+
+    <!-- Imagem dentro de link -->
+    <div class="card">
+      <h2>🔗 Imagem Dentro de um Link</h2>
+      <p>A imagem é envolta por uma tag <code>&lt;a&gt;</code> — clique para abrir o destino.</p>
+      <a href="https://www.ufra.edu.br" target="_blank" rel="noopener noreferrer">
+        <img
+          src="https://picsum.photos/seed/ufra3/400/220"
+          alt="Clique para visitar o site da UFRA"
+          style="border: 2px solid #4fc3f7;"
+        />
+      </a>
+    </div>
+
+    <!-- Figura com figcaption -->
+    <div class="card">
+      <h2>🖼️ Legenda com &lt;figure&gt; e &lt;figcaption&gt;</h2>
+      <p>O elemento <code>&lt;figure&gt;</code> agrupa imagem e legenda semanticamente.</p>
+      <figure>
+        <img
+          src="https://picsum.photos/seed/ufra4/400/220"
+          alt="Vista aérea da floresta amazônica ao pôr do sol"
+        />
+        <figcaption>
+          Figura 1 – Vista aérea da Floresta Amazônica, símbolo da biodiversidade brasileira.
+        </figcaption>
+      </figure>
+    </div>
+
+  </div>
+</body>
+</html>

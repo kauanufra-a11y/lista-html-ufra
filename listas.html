@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questão 03 – Listas HTML</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0d1b2a, #1b2d40, #24405a);
+      min-height: 100vh;
+      padding: 50px 20px;
+      color: #dce8f0;
+    }
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      color: #56cfe1;
+      margin-bottom: 40px;
+    }
+    h2 {
+      font-size: 1.1rem;
+      color: #72efdd;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+    .grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(86,207,225,0.2);
+      border-radius: 14px;
+      padding: 28px 32px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(86,207,225,0.15);
+    }
+    .card-full { grid-column: 1 / -1; }
+    ol, ul { padding-left: 22px; }
+    li {
+      margin-bottom: 10px;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+    ol li::marker { color: #56cfe1; font-weight: 700; }
+    ul li::marker { color: #72efdd; }
+    ul ul li::marker { color: #f9c74f; }
+    ol ol li::marker { color: #f8961e; font-weight: 600; }
+    .nested-list > li { margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Listas em HTML</h1>
+  <div class="grid">
+
+    <!-- Lista Ordenada -->
+    <div class="card">
+      <h2>📋 Lista Ordenada – Passos para Estudar Programação</h2>
+      <ol>
+        <li>Entenda os fundamentos da lógica de programação</li>
+        <li>Escolha uma linguagem e estude sua sintaxe básica</li>
+        <li>Pratique resolvendo exercícios e desafios diários</li>
+        <li>Desenvolva projetos pessoais para consolidar o aprendizado</li>
+        <li>Participe de comunidades e contribua com código aberto</li>
+      </ol>
+    </div>
+
+    <!-- Lista Não Ordenada -->
+    <div class="card">
+      <h2>🌐 Lista Não Ordenada – Tecnologias Web</h2>
+      <ul>
+        <li>HTML – Estrutura e semântica das páginas</li>
+        <li>CSS – Estilização e design visual</li>
+        <li>JavaScript – Interatividade e lógica no cliente</li>
+        <li>React – Biblioteca para interfaces modernas</li>
+        <li>Node.js – JavaScript no lado do servidor</li>
+      </ul>
+    </div>
+
+    <!-- Lista Aninhada -->
+    <div class="card card-full">
+      <h2>🔀 Lista Aninhada – Roadmap de Estudos Web</h2>
+      <ol class="nested-list">
+        <li>
+          Front-end
+          <ul>
+            <li>HTML5 &amp; CSS3</li>
+            <li>JavaScript moderno (ES6+)
+              <ul>
+                <li>Promises e Async/Await</li>
+                <li>Módulos ES</li>
+              </ul>
+            </li>
+            <li>Frameworks: React ou Vue.js</li>
+          </ul>
+        </li>
+        <li>
+          Back-end
+          <ul>
+            <li>Node.js com Express</li>
+            <li>Banco de dados
+              <ul>
+                <li>Relacional: PostgreSQL / MySQL</li>
+                <li>NoSQL: MongoDB</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          DevOps &amp; Deploy
+          <ul>
+            <li>Git &amp; GitHub</li>
+            <li>Docker e contêineres</li>
+            <li>Cloud: AWS, Vercel ou Netlify</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+  </div>
+</body>
+</html>

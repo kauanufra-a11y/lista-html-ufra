@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questão 07 – Formulário HTML</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0d1117, #161b22, #1f2937);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      color: #c9d1d9;
+    }
+    .form-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 44px 50px;
+      width: 100%;
+      max-width: 560px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    }
+    h1 {
+      font-size: 1.8rem;
+      color: #58a6ff;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #8b949e;
+      margin-bottom: 34px;
+    }
+    .form-group { margin-bottom: 20px; }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #8b949e;
+      margin-bottom: 7px;
+      letter-spacing: 0.5px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      color: #c9d1d9;
+      font-size: 0.97rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus {
+      border-color: #58a6ff;
+      box-shadow: 0 0 0 3px rgba(88,166,255,0.15);
+    }
+    select option { background: #1f2937; }
+    .radio-group, .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 6px;
+    }
+    .radio-group label, .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: #c9d1d9;
+      cursor: pointer;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    input[type="radio"], input[type="checkbox"] {
+      accent-color: #58a6ff;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin: 26px 0;
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #1d6fef, #58a6ff);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      margin-top: 10px;
+    }
+    button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(88,166,255,0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="form-card">
+    <h1>📋 Formulário de Cadastro</h1>
+    <p class="subtitle">Preencha os dados abaixo para se cadastrar</p>
+
+    <form action="#" method="post" id="form-cadastro">
+
+      <!-- Nome -->
+      <div class="form-group">
+        <label for="nome">Nome Completo</label>
+        <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required />
+      </div>
+
+      <!-- E-mail -->
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" placeholder="exemplo@email.com" required />
+      </div>
+
+      <!-- Senha -->
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" placeholder="Mínimo 8 caracteres" required />
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Data -->
+      <div class="form-group">
+        <label for="data-nascimento">Data de Nascimento</label>
+        <input type="date" id="data-nascimento" name="data_nascimento" />
+      </div>
+
+      <!-- Select -->
+      <div class="form-group">
+        <label for="curso">Curso</label>
+        <select id="curso" name="curso">
+          <option value="" disabled selected>Selecione um curso</option>
+          <option value="si">Sistemas de Informação</option>
+          <option value="cc">Ciência da Computação</option>
+          <option value="eng">Engenharia de Software</option>
+        </select>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Radio -->
+      <div class="form-group">
+        <label>Gênero</label>
+        <div class="radio-group">
+          <label><input type="radio" name="genero" value="masculino" id="radio-masc" /> Masculino</label>
+          <label><input type="radio" name="genero" value="feminino" id="radio-fem" /> Feminino</label>
+          <label><input type="radio" name="genero" value="outro" id="radio-outro" /> Outro</label>
+        </div>
+      </div>
+
+      <!-- Checkbox -->
+      <div class="form-group">
+        <label>Interesses</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="interesses" value="web" id="cb-web" /> Desenvolvimento Web</label>
+          <label><input type="checkbox" name="interesses" value="mobile" id="cb-mobile" /> Mobile</label>
+          <label><input type="checkbox" name="interesses" value="data" id="cb-data" /> Ciência de Dados</label>
+          <label><input type="checkbox" name="interesses" value="ia" id="cb-ia" /> Inteligência Artificial</label>
+        </div>
+      </div>
+
+      <!-- Botão de envio -->
+      <button type="submit" id="btn-enviar">Enviar Cadastro →</button>
+
+    </form>
+  </div>
+</body>
+</html>
